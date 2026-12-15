@@ -1,0 +1,67 @@
+
+venv 
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Environments
+venv/
+.venv/
+
+# Tools
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Documentation
+doc/build/
+
+# Simulation
+sim_build/
+results.xml
+*.vcd
+*.fst
+*.fsdb
+transcript
+modelsim.ini
+ucli.key
+
+# Example outputs
+examples/**/*.png
+examples/**/*.csv
+examples/**/*.json
+examples/**/*.txt
+examples/**/*.yaml
+
+.failed
+.passed
+*.log
+*.vhex
+*.vbin
+*.vmem
+*.ihex
+*.srec
+*.ti-txt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

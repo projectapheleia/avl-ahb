@@ -1,0 +1,50 @@
+[project]
+name = "avl-ahb"
+version = "0.1.0"
+description = "Apheleia Verification Library - AMBA Advanced High-performance Bus (AHB5 and AHB-Lite) verification component."
+authors = [{name = "avl", email = "avl@projectapheleia.net"}]
+maintainers = [{name = "avl", email = "avl@projectapheleia.net"}]
+keywords = ["hdl", "verification", "AVL", "UVM", "AMBA", "AHB", "AHB-Lite", "AHB5"]
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python"
+]
+dependencies = [
+    "matplotlib>=3.10.0",
+    "avl-core>=1.2.0",
+    "cocotb>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "sphinx>=8.1.3",
+    "sphinx_rtd_theme>=3.0.2",
+    "ruff>=0.11.0"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "avl_ahb" }]
+include = [{ path = "avl_ahb/rtl/*.sv", format = ["sdist", "wheel"] }]
+
+[tool.ruff]
+target-version = "py310"
+src = ["avl_ahb", "examples"]
+exclude = ["doc", "build", "dist", "venv", ".venv"]
+line-length = 200
+fix = false
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 30
+
+[project.scripts]
+avl-ahb-get-verilog = "avl_ahb._tools:get_verilog"
